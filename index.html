@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECIPES</title>
+    <link rel="icon" href="https://routeegy.github.io/YummyExam/imgs/logo.png"  type="image/jpg">
+    <!-- css links -->
+
+    <!-- bootstrap file link -->
+    <link rel="stylesheet" href="css/bootstrap.min.css"/>
+    <!-- font awesome file link -->
+    <link rel="stylesheet" href="css/all.min.css"/>
+    <!-- main stylesheet file link -->
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+    
+    <!-- Fixed Mini Sidebar with Logo and Toggle Button -->
+    <div class="mini-sidebar">
+        <div class="logo">
+            <img src="https://routeegy.github.io/YummyExam/imgs/logo.png" alt="Logo">
+        </div>
+        
+        <!-- menu toggle button -->
+        <!-- data-bs is js built in bootstrap behavior -->
+        <button class="menu-toggle" id="menuToggle" data-bs-toggle="offcanvas" data-bs-target="#sideMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <div class="sidebar-bottom">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+    
+    <!-- Side Menu (Offcanvas) -->
+    <!-- tabindex attribute is used so the user can open the side menu from the tab button -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sideMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">
+                <img src="https://routeegy.github.io/YummyExam/imgs/logo.png" alt="Logo" class="logo-img">
+                Yummy
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        
+        <div class="offcanvas-body">
+            <ul class="nav-menu">
+                <li>
+                    <a href="#" data-section="search">Search</a>
+                </li>
+                <li>
+                    <a href="#" data-section="categories">Categories</a>
+                </li>
+                <li>
+                    <a href="#" data-section="area">Area</a>
+                </li>
+                <li>
+                    <a href="#" data-section="ingredients">Ingredients</a>
+                </li>
+                <li>
+                    <a href="#" data-section="contact">Contact Us</a>
+                </li>
+            </ul>
+
+            <div class="offcanvas-footer">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fa-solid fa-earth-americas"></i></a>
+                </div>
+                <small>Copyright © Akira all Rights Reserved to aki.</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="container-fluid">
+            <div class="row" id="mealsContainer">
+                <!-- Meals will be loaded here -->
+                <div class="col-12 text-center py-5">
+                    <h2>Welcome to Yummy! 🍽️</h2>
+                    <p class="text-muted">Loading delicious meals...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- js links -->
+    <script src="js/all.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

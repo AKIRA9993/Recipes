@@ -1,0 +1,329 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =====================================================Fixed Mini Sidebar==========================================================*/
+.mini-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 70px;           
+    height: 100vh;
+    background-color: #fff; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    z-index: 1100;
+    border-right: 1px solid #ccc; 
+}
+
+.mini-sidebar .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mini-sidebar .logo img {
+    width: 40px;
+    height: 40px;
+}
+
+/* ================= Menu Toggle Button ================= */
+.mini-sidebar .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    margin: auto 0; 
+}
+
+.mini-sidebar .menu-toggle span {
+    display: block;
+    width: 30px;
+    height: 4px;
+    background-color: black;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.mini-sidebar .menu-toggle:hover span {
+    background-color: #f8b500;
+}
+
+/* this class is activated through js  */
+.menu-toggle.open span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+}
+
+.menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Social Icons at Bottom of Mini Sidebar */
+.mini-sidebar .sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mini-sidebar .sidebar-bottom a {
+    color: black;
+    font-size: 22px;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.mini-sidebar .sidebar-bottom a:hover {
+    transform: scale(1.2);
+    color: #f8b500;
+}
+
+/*========================================= Offcanvas Customization ========================================*/
+.offcanvas {
+    background-color: #1a1a1a;
+    width: 280px !important;
+    left: 70px !important; /* Start next to the mini-sidebar */
+}
+
+.offcanvas-header {
+    border-bottom: 1px solid #333;
+    padding: 20px;
+}
+
+.offcanvas-title {
+    color: #f8b500;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-close {
+    filter: invert(1);
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+/* ============================================Navigation Links =========================================*/
+.offcanvas-body {
+    padding: 0;
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 20px 0;
+    margin: 0;
+}
+
+.nav-menu li {
+    margin: 0;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 18px 25px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.nav-menu a:hover {
+    background-color: #2a2a2a;
+    border-left-color: #f8b500;
+    padding-left: 30px;
+}
+
+/*========================================== Footer in Offcanvas =======================================*/
+.offcanvas-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 25px;
+    border-top: 1px solid #333;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #f8b500;
+    transform: scale(1.2);
+}
+
+.offcanvas-footer small {
+    color: #888;
+    font-size: 12px;
+    display: block;
+}
+
+/*============================================== Main Content============================================= */
+.main-content {
+    margin-left: 70px; /* Account for mini-sidebar */
+    padding: 80px 20px 20px;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+/* =============================================Meal Cards================================================= */
+.meal-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.meal-card:hover {
+    transform: scale(1.05);
+}
+
+.meal-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* NEW OVERLAY STYLE */
+.meal-overlay {
+    position: absolute;
+    bottom: 0;
+    /* start at the bottom */
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(255, 255, 255, 0.8);
+    /* 80% transparent */
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* text stays on the left */
+    padding-left: 20px;
+
+    transform: translateY(100%);
+    /* start hidden below the card */
+    transition: transform 0.4s ease;
+    
+}
+
+.meal-card:hover .meal-overlay {
+    transform: translateY(0);
+    /* slides up to fully cover the card */
+}
+
+.meal-overlay h3 {
+    font-size: 22px;
+    margin: 0;
+    color: #000;
+    font-weight: bold;
+}
+
+/*=============================================== Logo ==================================================*/
+.logo-img {
+    width: 40px;
+    height: 40px;
+}
+
+/* =======================================Animation for nav items======================================== */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.offcanvas.show .nav-menu li {
+    animation: slideIn 0.3s ease forwards;
+}
+
+.offcanvas.show .nav-menu li:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.offcanvas.show .nav-menu li:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.offcanvas.show .nav-menu li:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.offcanvas.show .nav-menu li:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.offcanvas.show .nav-menu li:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+/* =============================================== Inputs & Placeholders =========================================== */
+
+/* target Bootstrap input classes */
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.829) !important;  
+    opacity: 1 !important;    /* ensure full visibility */
+}
+
+.form-control-lg::placeholder {
+    color: rgba(255, 255, 255, 0.56) !important;
+    opacity: 1 !important;
+}
+
+/* keep the input text rgba(255, 255, 255, 0.56) */
+.form-control,
+.form-control-lg {
+    color: rgba(255, 255, 255, 0.56);
+    background-color: #1a1a1a; 
+    border-color: #ccc;
+}
+
+/* focus effect */
+.form-control:focus,
+.form-control-lg:focus {
+    border-color: #f8b500;
+    outline: none;
+}
